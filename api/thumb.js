@@ -1,4 +1,4 @@
-const { loggedIn } = require('./_auth');
+const { loggedIn, vps } = require('./_auth');
 
 // Clip preview images, fetched privately from the Pod Bites server
 module.exports = async (req, res) => {
@@ -6,7 +6,7 @@ module.exports = async (req, res) => {
   const id = parseInt(req.query.id, 10);
   if (!id || !process.env.VPS_API) return res.status(400).end();
   try {
-    const r = await fetch(process.env.VPS_API.replace(/\/api\/([^/]+)\/?$/, `/thumb/$1/${id}`),
+    const r = await fetch(`${vps('thumb')}/${id}`,
                           { signal: AbortSignal.timeout(15000) });
     if (!r.ok) return res.status(404).end();
     res.setHeader('Content-Type', 'image/jpeg');
