@@ -1,1 +1,1 @@
-{ "cleanUrls": true }
+{ "cleanUrls": true, "redirects": [ { "source": "/contact", "destination": "/clip-my-show" } ] }

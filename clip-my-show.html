@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Clip my show | Pod Bites</title>
+<meta name="description" content="Want your podcast or stream clipped? Tell Pod Bites about your show, or ask for a clip to be removed.">
+<meta name="theme-color" content="#0a0a0d">
+<meta property="og:title" content="Clip my show | Pod Bites">
+<meta property="og:description" content="Want your podcast or stream clipped? Tell Pod Bites about your show, or ask for a clip to be removed.">
+<meta property="og:image" content="https://podbitesuk.vercel.app/logo.png">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header id="hdr"><div class="wrap">
+  <a class="brand" href="/"><img src="/logo.png" alt="Pod Bites logo">Pod Bites</a>
+  <nav class="top"><a href="/">Home</a><a href="/clips">Clips</a><a href="/about">About</a><a href="/clip-my-show">Clip my show</a><a href="/dashboard">Dashboard</a></nav>
+  <a class="btn yt sm" href="https://www.youtube.com/@podbitesuk?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+  <button class="burger" id="burger" aria-label="Open menu"><i></i><i></i></button>
+</div></header>
+
+<section class="page-hero"><div class="blob b1"></div><div class="blob b2"></div><div class="wrap">
+  <div class="eyebrow reveal">Clip my show</div>
+  <h1 class="reveal">Get your podcast or stream <span class="hl">clipped</span></h1>
+  <p class="sub reveal">Tell us about your show and we'll turn the best moments into credited Shorts and TikToks. Need a clip removed instead? Pick that below.</p>
+</div></section>
+
+<section style="padding-bottom:60px"><div class="wrap contact">
+  <div class="form reveal" id="formCard">
+    <form id="f" novalidate>
+      <div class="seg" id="seg"><span class="pill" id="pill"></span>
+        <button type="button" data-k="clip" class="on">Clip my show</button><button type="button" data-k="remove">Remove a clip</button><button type="button" data-k="other">Something else</button></div>
+
+      <div class="row2">
+        <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="80" required></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" required></div>
+      </div>
+
+      <div data-for="clip">
+        <div class="field"><label>What is it?</label><div class="types">
+          <label><input type="radio" name="kind" value="Podcast" checked><span>Podcast</span></label>
+          <label><input type="radio" name="kind" value="Live stream"><span>Live stream</span></label>
+          <label><input type="radio" name="kind" value="YouTube show"><span>YouTube show</span></label>
+          <label><input type="radio" name="kind" value="Other"><span>Other</span></label></div></div>
+        <div class="row2">
+          <div class="field"><label for="show">Show or channel name</label><input id="show" name="show" maxlength="100"></div>
+          <div class="field"><label for="link">Link <small>(YouTube, Twitch, Kick, Spotify…)</small></label><input id="link" name="link" type="url" inputmode="url" placeholder="https://" maxlength="300"></div>
+        </div>
+        <div class="field"><label for="often">How often do you post? <small>(optional)</small></label>
+          <select id="often" name="often"><option value="">Choose one</option><option>Daily</option><option>A few times a week</option><option>Weekly</option><option>Every couple of weeks</option><option>Monthly or less</option></select></div>
+      </div>
+
+      <div data-for="remove" class="hide">
+        <div class="field"><label for="clipLink">Link to the clip</label><input id="clipLink" name="clipLink" type="url" inputmode="url" placeholder="https://youtube.com/shorts/…" maxlength="300"></div>
+      </div>
+
+      <div class="field"><label for="msg" id="msgLabel">Anything else we should know? <small>(optional)</small></label><textarea id="msg" name="msg" maxlength="2000"></textarea></div>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="check" id="ownWrap"><input type="checkbox" id="own"><span id="ownText">I own this show or I'm allowed to speak for it</span></label>
+      <button class="btn yt" type="submit" id="send" style="width:100%">Send request</button>
+      <div class="ferr" id="err"></div>
+      <p style="font-size:13px;color:var(--muted);margin:6px 0 0">We only use your details to reply to you. See our <a href="/privacy" style="color:var(--accent)">Privacy Policy</a>.</p>
+    </form>
+  </div>
+
+  <div class="side">
+    <div class="card reveal"><h3>⚡ What happens next</h3><p>We'll watch a few of your episodes and email you, usually within 48 hours. If it's a fit, your clips start going out on YouTube Shorts and TikTok with your show credited every time.</p></div>
+    <div class="card reveal"><h3>🎙️ What we clip</h3><p>Podcasts, live streams, chat shows and YouTube series in English. Chat, comedy, sport, business and self-improvement all work brilliantly.</p></div>
+    <div class="card reveal"><h3>✉️ Prefer email?</h3><p>Write to us at <a class="mailto" href="mailto:tinxyproductionsltd@outlook.com">tinxyproductionsltd@outlook.com</a></p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><a class="brand" href="/"><img src="/logo.png" alt="">Pod Bites</a><p style="margin:0;max-width:300px">The best bits from the biggest podcasts and streams, in under a minute.</p></div>
+    <div><h4>Explore</h4><a href="/">Home</a><a href="/clips">Clips</a><a href="/about">About</a></div>
+    <div><h4>Creators</h4><a href="/clip-my-show">Clip my show</a><a href="/clip-my-show?type=remove">Remove a clip</a><a href="mailto:tinxyproductionsltd@outlook.com">Email us</a></div>
+    <div><h4>Follow</h4><a href="https://www.youtube.com/@podbitesuk" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@podbitesuk" target="_blank" rel="noopener">TikTok</a><a href="/dashboard">Dashboard</a></div>
+  </div>
+  <div class="fbottom"><span>&copy; 2026 Pod Bites, run by Tinxy Productions Ltd, United Kingdom</span><span><a href="/privacy">Privacy Policy</a> &nbsp;·&nbsp; <a href="/terms">Terms of Service</a></span></div>
+</div></footer>
+<script src="/site.js"></script>
+<script>
+
+const f = document.getElementById('f'), seg = document.getElementById('seg'), pill = document.getElementById('pill');
+let type = new URLSearchParams(location.search).get('type') === 'remove' ? 'remove' : 'clip';
+const TEXT = { clip: ['Anything else we should know? <small>(optional)</small>', "I own this show or I'm allowed to speak for it", 'Send request'],
+               remove: ['Why should it come down? <small>(optional)</small>', "I own this content or I'm allowed to speak for its owner", 'Ask for removal'],
+               other: ['Your message', '', 'Send message'] };
+function setType(k) {
+  type = k; const b = seg.querySelector(`[data-k="${k}"]`);
+  seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  pill.style.width = b.offsetWidth + 'px'; pill.style.transform = `translateX(${b.offsetLeft - 5}px)`;
+  document.querySelectorAll('[data-for]').forEach(el => el.classList.toggle('hide', el.dataset.for !== k));
+  document.getElementById('msgLabel').innerHTML = TEXT[k][0];
+  document.getElementById('ownWrap').classList.toggle('hide', k === 'other');
+  document.getElementById('ownText').textContent = TEXT[k][1];
+  document.getElementById('send').textContent = TEXT[k][2];
+  document.getElementById('err').textContent = '';
+}
+seg.querySelectorAll('button').forEach(b => b.onclick = () => setType(b.dataset.k));
+addEventListener('resize', () => setType(type)); setType(type);
+const val = id => document.getElementById(id).value.trim();
+f.onsubmit = async e => {
+  e.preventDefault(); const err = document.getElementById('err'); err.textContent = '';
+  const body = { type, name: val('name'), email: val('email'), msg: val('msg'), website: f.website.value,
+    kind: (f.querySelector('[name=kind]:checked') || {}).value, show: val('show'), link: val('link'), often: val('often'),
+    clipLink: val('clipLink'), own: document.getElementById('own').checked };
+  const bad = (m, id) => { err.textContent = m; if (id) document.getElementById(id).focus(); };
+  if (!body.name) return bad('Please add your name.', 'name');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) return bad('Please add a valid email so we can reply.', 'email');
+  if (type === 'clip' && !body.show && !body.link) return bad('Tell us the show name or a link to it.', 'show');
+  if (type === 'remove' && !body.clipLink) return bad('Paste a link to the clip you want removed.', 'clipLink');
+  if (type === 'other' && !body.msg) return bad('Please write a message.', 'msg');
+  if (type !== 'other' && !body.own) return bad('Please tick the box to confirm.');
+  const b = document.getElementById('send'); b.disabled = true; b.textContent = 'Sending…';
+  try {
+    const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'Something went wrong');
+    document.getElementById('formCard').innerHTML = `<div class="done"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#170800" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+      <h3>${type === 'remove' ? "Got it, we're on it" : 'Thanks, ' + esc(body.name.split(' ')[0]) + '!'}</h3>
+      <p>${type === 'remove' ? "We'll take a look and email you once it's sorted." : "We've got your message and will email you at " + esc(body.email) + ', usually within 48 hours.'}</p></div>`;
+  } catch (x) {
+    b.disabled = false; setType(type);
+    bad(x.message + '. You can also email tinxyproductionsltd@outlook.com');
+  }
+};
+</script>
+</body>
+</html>
