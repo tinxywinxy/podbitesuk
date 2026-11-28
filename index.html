@@ -154,7 +154,7 @@ publicData().then(d => {
   document.getElementById('shows').innerHTML = items + items;
   const st = document.getElementById('stats');
   if (d.posted) { const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { o.disconnect();
-      countTo(st.querySelector('[data-n=views]'), d.views || 0, true); countTo(st.querySelector('[data-n=posted]'), d.posted); countTo(st.querySelector('[data-n=shows]'), shows.length); } }); o.observe(st);
+      if (d.views) countTo(st.querySelector('[data-n=views]'), d.views, true); else st.querySelector('[data-n=views]').parentNode.remove(); countTo(st.querySelector('[data-n=posted]'), d.posted); countTo(st.querySelector('[data-n=shows]'), shows.length); } }); o.observe(st);
   } else st.style.display = 'none';
   const clips = d.clips || [];
   clips.slice(0, 3).forEach((c, i) => { const s = document.getElementById('s' + i), im = new Image();
