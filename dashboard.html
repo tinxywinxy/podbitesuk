@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d0d10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pod Bites">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/logo.png">
+<title>Pod Bites · Dashboard</title>
+<style>
+:root{--bg:#0d0d10;--panel:#16161b;--panel2:#1d1d24;--line:#272730;--text:#f1f1f4;--muted:#8e8e9a;--accent:#ff6b2c;--accent2:#ffb02c;--good:#3ddc97;--bad:#ff5c6c;--yt:#ff3d3d;--tt:#25f4ee}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.hide{display:none!important}
+
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(800px 400px at 50% -10%,#ff6b2c22,transparent)}
+.login form{width:100%;max-width:360px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px}
+.login img{width:56px;height:56px;border-radius:50%;display:block;margin:0 auto 14px}
+.login h1{text-align:center;font-size:22px;margin:0 0 4px}
+.login p{text-align:center;color:var(--muted);margin:0 0 22px}
+.login label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+.login input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);outline:none}
+.login input:focus{border-color:var(--accent)}
+.login button{width:100%;margin-top:20px;padding:13px;border:0;border-radius:12px;background:var(--accent);color:#140700;font-weight:700;cursor:pointer}
+.login .lerr{color:var(--bad);font-size:14px;text-align:center;min-height:20px;margin-top:12px}
+
+/* app */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:14px 20px;padding-top:max(14px,env(safe-area-inset-top));background:#0d0d10e6;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top img{width:34px;height:34px;border-radius:50%}
+.top b{font-size:17px}
+.live{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;margin-left:auto}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 #3ddc9788;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px #3ddc9700}100%{box-shadow:0 0 0 0 #3ddc9700}}
+.ghost{background:none;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:6px 10px;cursor:pointer;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:20px}
+.now{display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#ff6b2c1f,#ffb02c0d);border:1px solid #ff6b2c40;border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.now .spin{width:18px;height:18px;border-radius:50%;border:2px solid #ff6b2c55;border-top-color:var(--accent);animation:spin 1s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.now small{display:block;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.tile span{display:block;color:var(--muted);font-size:13px}
+.tile b{display:block;font-size:28px;letter-spacing:-.5px;margin-top:4px}
+.tile.hl{background:linear-gradient(135deg,#ff6b2c,#ffb02c);border:0;color:#160800}
+.tile.hl span{color:#3a1500}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.grid>*,.tiles>*{min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card h2{font-size:15px;margin:0 0 14px;display:flex;justify-content:space-between;align-items:center}
+.card h2 small{color:var(--muted);font-weight:400}
+.chart{display:flex;align-items:flex-end;gap:10px;height:150px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bar i{width:100%;max-width:42px;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,var(--accent2),var(--accent));min-height:4px;transition:height .6s}
+.bar em{font-style:normal;font-size:12px;color:var(--muted)}
+.bar u{text-decoration:none;font-size:11px;color:var(--text)}
+.post{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.post:first-of-type{border-top:0}
+.thumb{width:44px;height:78px;border-radius:8px;background:#222 center/cover;flex:none}
+.post .t{flex:1;min-width:0}
+.post .t b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600}
+.post .t small{color:var(--muted)}
+.pill{font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px;margin-left:4px}
+.pill.yt{background:#ff3d3d22;color:var(--yt)}.pill.tt{background:#25f4ee1f;color:var(--tt)}
+.views{text-align:right;font-weight:700;white-space:nowrap}
+.views small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.show{padding:9px 0;border-top:1px solid var(--line)}
+.show:first-of-type{border-top:0}
+.show div{display:flex;justify-content:space-between;gap:8px}
+.show small{color:var(--muted)}
+.track{height:6px;border-radius:6px;background:var(--panel2);margin-top:6px;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:6px}
+.err{background:#ff5c6c14;border:1px solid #ff5c6c40;color:#ffb3bb;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:10px}
+.empty{color:var(--muted);text-align:center;padding:20px}
+.toprow{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.toprow a{flex:none;width:110px}
+.toprow .thumb{width:110px;height:196px;border-radius:12px;position:relative}
+.toprow .thumb b{position:absolute;left:8px;bottom:8px;background:#000a;padding:2px 7px;border-radius:7px;font-size:12px}
+.toprow p{margin:6px 0 0;font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:820px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}.tile b{font-size:24px}main{padding:14px}}
+</style>
+</head>
+<body>
+
+<section class="login hide" id="login">
+  <form id="loginForm">
+    <img src="/logo.png" alt="">
+    <h1>Pod Bites</h1>
+    <p>Sign in to the dashboard</p>
+    <label for="u">Username</label>
+    <input id="u" autocomplete="username" required>
+    <label for="p">Password</label>
+    <input id="p" type="password" autocomplete="current-password" required>
+    <button type="submit">Sign in</button>
+    <div class="lerr" id="loginErr"></div>
+  </form>
+</section>
+
+<section class="hide" id="app">
+  <div class="top">
+    <img src="/logo.png" alt=""><b>Pod Bites</b>
+    <span class="live"><span class="dot"></span><span id="updated">Live</span></span>
+    <button class="ghost" id="logout">Sign out</button>
+  </div>
+  <main>
+    <div id="now"></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="grid">
+      <div class="card"><h2>Last 7 days <small>posts per day</small></h2><div class="chart" id="chart"></div></div>
+      <div class="card"><h2>Top clips <small>by views</small></h2><div class="toprow" id="top"></div></div>
+    </div>
+    <div class="grid">
+      <div class="card"><h2>Recent posts <small id="recentCount"></small></h2><div id="recent"></div><div id="errors"></div></div>
+      <div class="card"><h2>Shows <small>views · ready to post</small></h2><div id="shows"></div></div>
+    </div>
+  </main>
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = n => (n ?? 0) >= 1e6 ? (n/1e6).toFixed(1)+'M' : (n ?? 0) >= 1e4 ? Math.round(n/1e3)+'K' : (n ?? 0).toLocaleString();
+const ago = t => { const m = Math.round((Date.now()/1000 - t)/60); return m < 60 ? m+'m ago' : m < 1440 ? Math.round(m/60)+'h ago' : Math.round(m/1440)+'d ago'; };
+const thumb = id => id ? `background-image:url(https://i.ytimg.com/vi/${id}/mqdefault.jpg)` : '';
+let timer;
+
+function show(which) { $('login').classList.toggle('hide', which !== 'login'); $('app').classList.toggle('hide', which !== 'app'); }
+
+async function load() {
+  let r;
+  try { r = await fetch('/api/stats', { credentials: 'same-origin' }); } catch { $('updated').textContent = 'Offline'; return; }
+  if (r.status === 401) { clearInterval(timer); show('login'); return; }
+  const d = await r.json();
+  show('app');
+  if (d.error) { $('now').innerHTML = `<div class="err">${esc(d.error)}</div>`; $('updated').textContent = 'Server unreachable'; return; }
+  render(d);
+}
+
+function render(d) {
+  const t = d.tiles;
+  $('updated').textContent = 'Updated ' + d.updated;
+  $('now').innerHTML = d.doing
+    ? `<div class="now"><span class="spin"></span><div><b>Clipping now</b><small>${esc(d.doing.title)}</small></div></div>` : '';
+  const tiles = [['Total views', num(t.views), 'hl'], ['Posted today', t.today], ['Clips ready', t.ready], ['Next post', t.next],
+                 ['Episodes queued', t.queued], ['All posts', t.posted], ['Shows', t.shows], ['Disk free', t.disk + ' GB']];
+  $('tiles').innerHTML = tiles.map(([k, v, c]) => `<div class="tile ${c || ''}"><span>${k}</span><b>${esc(v)}</b></div>`).join('');
+
+  const max = Math.max(1, ...d.days.map(x => x.posts));
+  $('chart').innerHTML = d.days.map(x =>
+    `<div class="bar"><u>${x.posts || ''}</u><i style="height:${Math.round(x.posts / max * 100)}%"></i><em>${x.day}</em></div>`).join('');
+
+  $('top').innerHTML = d.top.length ? d.top.map(c =>
+    `<a href="https://youtube.com/shorts/${esc(c.yt_id)}" target="_blank"><div class="thumb" style="${thumb(c.yt_id)}"><b>${num(c.views)}</b></div><p>${esc(c.title)}</p></a>`).join('')
+    : '<div class="empty">View counts appear once clips have been up a few hours.</div>';
+
+  $('recentCount').textContent = d.recent.length + ' shown';
+  $('recent').innerHTML = d.recent.length ? d.recent.map(c => `
+    <a class="post" ${c.yt_id ? `href="https://youtube.com/shorts/${esc(c.yt_id)}" target="_blank"` : ''}>
+      <div class="thumb" style="${thumb(c.yt_id)}"></div>
+      <div class="t"><b>${esc(c.title)}</b><small>${esc(c.show)} · ${ago(c.posted)}</small><br>
+        ${c.yt_id ? '<span class="pill yt">YouTube</span>' : ''}${c.tt ? '<span class="pill tt">TikTok</span>' : ''}</div>
+      <div class="views">${c.views == null ? '–' : num(c.views)}<small>views</small></div>
+    </a>`).join('') : '<div class="empty">Nothing posted yet.</div>';
+  $('errors').innerHTML = d.errors.map(e => `<div class="err"><b>${esc(e.title)}</b><br>${esc(String(e.error).slice(0, 160))}</div>`).join('');
+
+  const vmax = Math.max(1, ...d.shows.map(s => s.views));
+  $('shows').innerHTML = d.shows.map(s => `
+    <div class="show"><div><span>${esc(s.show)}</span><small>${num(s.views)} · ${s.ready || 0} ready</small></div>
+    <div class="track"><i style="width:${Math.max(2, Math.round(s.views / vmax * 100))}%"></i></div></div>`).join('');
+}
+
+$('loginForm').onsubmit = async e => {
+  e.preventDefault();
+  $('loginErr').textContent = '';
+  const btn = e.target.querySelector('button'); btn.disabled = true; btn.textContent = 'Signing in…';
+  const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ user: $('u').value, pass: $('p').value }) });
+  btn.disabled = false; btn.textContent = 'Sign in';
+  if (!r.ok) { $('loginErr').textContent = (await r.json().catch(() => ({}))).error || 'Sign in failed'; return; }
+  $('p').value = ''; await load(); timer = setInterval(load, 60000);
+};
+$('logout').onclick = async () => { await fetch('/api/logout', { method: 'POST' }); clearInterval(timer); show('login'); };
+
+load().then(() => { if (!$('app').classList.contains('hide')) timer = setInterval(load, 60000); });
+</script>
+</body>
+</html>
