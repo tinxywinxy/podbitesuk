@@ -142,7 +142,8 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:12px;p
  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .mobtop{display:flex!important}
  .mobnav{display:flex;position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));background:#16161cf0;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:6px;z-index:15;justify-content:space-around}
- .mobnav button{background:none;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;padding:6px 4px;border-radius:12px;flex:1;transition:color .2s,background .2s}
+ .mobnav{overflow-x:auto;scrollbar-width:none;justify-content:flex-start!important}.mobnav::-webkit-scrollbar{display:none}
+ .mobnav button{background:none;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;padding:6px 4px;border-radius:12px;flex:1 0 58px;transition:color .2s,background .2s}
  .mobnav button svg{width:21px;height:21px}.mobnav button.on{color:var(--text);background:var(--panel2)}
  .drawer{top:auto;height:88vh;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:22px 22px 0 0;animation:sheet .35s var(--ease)}
  @keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
@@ -193,10 +194,11 @@ const ico = {
   episodes:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
   shows:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   activity:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+  learning:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',
   admins:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0114 0M17 11l2 2 4-4"/>'};
 const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ico[k]}</svg>`;
-const ALLTABS = [['overview','Overview'],['queue','Queue'],['posted','Posted'],['episodes','Episodes'],['shows','Shows'],['activity','Activity'],['admins','Admins']];
-let TABS = ALLTABS.slice(0, 6);
+const ALLTABS = [['overview','Overview'],['queue','Queue'],['posted','Posted'],['episodes','Episodes'],['shows','Shows'],['learning','Learning'],['activity','Activity'],['admins','Admins']];
+let TABS = ALLTABS.slice(0, 7);
 let D = null, tab = location.hash.slice(1) || 'overview', timer, f = {q:'', show:'', sort:'score', st:'all', skipped:false, plat:'all'};
 
 function show(which){ $('login').classList.toggle('hide', which!=='login'); $('app').classList.toggle('hide', which!=='app'); }
@@ -217,7 +219,7 @@ function stop(){ clearInterval(timer); }
 
 function counts(){ return { queue: D.queue.filter(c=>c.status==='ready').length, posted: D.recent.length, episodes: D.episodes.filter(e=>e.status!=='done').length }; }
 function renderNav(){
-  TABS = D.me && D.me.role === 'owner' ? ALLTABS : ALLTABS.slice(0, 6);
+  TABS = D.me && D.me.role === 'owner' ? ALLTABS : ALLTABS.slice(0, 7);
   if (!TABS.some(x => x[0] === tab)) tab = 'overview';
   $('who').innerHTML = D.me ? `Signed in as <b>${esc(D.me.user)}</b> · ${D.me.role}` : '';
   const c = counts();
@@ -239,7 +241,7 @@ function stagger(root){ root.querySelectorAll('.st-in').forEach((el, i) => { el.
 function bars(root){ requestAnimationFrame(() => requestAnimationFrame(() => root.querySelectorAll('[data-w]').forEach(el => el.style.width = el.dataset.w + '%'))); }
 
 function render(anim){
-  const v = $('view'); const fn = { overview, queue, posted, episodes, shows, activity, admins }[tab] || overview;
+  const v = $('view'); const fn = { overview, queue, posted, episodes, shows, learning, activity, admins }[tab] || overview;
   v.innerHTML = `<div class="${anim?'view':''}">${fn()}</div>`;
   wire(v); if (anim) { countUp(v); stagger(v); } else { v.querySelectorAll('[data-count]').forEach(el => el.textContent = el.dataset.fmt==='k' ? num(+el.dataset.count) : (+el.dataset.count).toLocaleString()); }
   bars(v);
@@ -332,6 +334,28 @@ function activity(){
   ${D.errors.length ? `<div class="card st-in" style="margin-bottom:14px;border-color:#ff5c6c55"><h2>Recent problems</h2>${D.errors.map(e => `<div class="row"><div class="grow"><b>${esc(e.title)}</b><small style="color:#ff9aa4">${esc(String(e.error).slice(0,200))}</small></div></div>`).join('')}</div>` : ''}
   <div class="log st-in">${D.log.map(l => { const m = l.match(/^(\S+ \S+?),\d+ (.*)$/); return `<div class="${cls(l)}">${m ? `<span class="t">${esc(m[1])}</span> ${esc(m[2])}` : esc(l)}</div>`; }).join('') || 'No log yet'}</div>
   <div class="card st-in" style="margin-top:14px"><h2>Settings</h2><div class="kv">${Object.entries(s).map(([k,v]) => `<span>${esc(k)}</span><b style="font-weight:500;word-break:break-all">${esc(v||'default')}</b>`).join('')}</div></div>`;
+}
+
+function learning(){
+  const I = D.insights || { n: 0, need: 5 };
+  const bars = (title, list, note) => {
+    if (!list || !list.length) return `<div class="card st-in"><h2>${title}</h2><div class="empty" style="padding:16px">Not enough data yet</div></div>`;
+    const max = Math.max(...list.map(x => x.lift), 1);
+    return `<div class="card st-in"><h2>${title} <small>${note || 'vs your usual clip'}</small></h2>${list.slice(0, 8).map(x => `<div class="show" style="cursor:default">
+      <div><b>${esc(x.name)}</b><small><b style="color:${x.lift >= 1.15 ? 'var(--good)' : x.lift <= 0.85 ? 'var(--bad)' : 'var(--muted)'}">${x.lift}×</b> · ${x.n} clip${x.n === 1 ? '' : 's'} · ${num(x.views)} views</small></div>
+      <div class="track"><i data-w="${Math.max(3, Math.round(x.lift / max * 100))}" style="${x.lift < 1 ? 'background:#55556a' : ''}"></i></div></div>`).join('')}</div>`;
+  };
+  const clipRow = c => `<a class="row" ${c.yt_id ? `href="https://youtube.com/shorts/${esc(c.yt_id)}" target="_blank"` : ''}><div class="grow"><b>${esc(c.title)}</b><small>${esc(c.show)} · ${c.secs}s · ${num(c.views)} views in ${c.hours < 48 ? Math.round(c.hours) + 'h' : Math.round(c.hours / 24) + 'd'}</small></div><b style="color:${c.lift >= 1 ? 'var(--good)' : 'var(--bad)'}">${c.lift}×</b></a>`;
+  const status = I.n === 0 ? 'Waiting for the first view counts (checked every hour).' :
+    I.need ? `Learning from ${I.n} clip${I.n === 1 ? '' : 's'} so far. Patterns get more reliable after ${I.need} more.` :
+    `Learning from ${I.n} clips · ${num(I.views)} views · ${I.like_rate}% like rate`;
+  return `<div class="head"><div><h1>Learning</h1><p>What's working, from your own results. Views are adjusted for how long each clip has been up, and the AI uses this every time it picks new clips.</p></div></div>
+  <div class="now st-in" style="background:linear-gradient(90deg,#3ddc971a,#3ddc9705);border-color:#3ddc9744"><span class="dot"></span><div class="t"><b>${status}</b><small>${I.updated ? 'Views last checked ' + ago(+I.updated) : 'Views are checked every hour'}</small></div></div>
+  <div class="card st-in" style="margin-bottom:16px"><h2>What it's learned</h2>${(I.lessons || []).length ? I.lessons.map(l => `<div class="row"><span style="font-size:18px">💡</span><div class="grow"><b style="white-space:normal">${esc(l)}</b></div></div>`).join('') : '<div class="empty" style="padding:16px">No strong patterns yet. Each one needs at least 3 clips to compare, so check back as more clips go out.</div>'}</div>
+  <div class="grid2" style="margin-top:0">${bars('Shows', I.shows)}${bars('Clip length', I.lengths)}</div>
+  <div class="grid2">${bars('Hook style', I.hooks)}${bars('AI picks', I.ai, 'does the AI score predict views?')}</div>
+  <div class="grid2">${bars('Post time', I.hours)}<div class="card st-in"><h2>Best and worst <small>vs your usual clip</small></h2>${(I.top || []).map(clipRow).join('') || '<div class="empty" style="padding:16px">Not enough data yet</div>'}
+    ${(I.bottom || []).length ? `<div style="height:10px"></div><h2 style="margin-top:8px">Weakest</h2>${I.bottom.map(clipRow).join('')}` : ''}</div></div>`;
 }
 
 function admins(){
