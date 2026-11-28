@@ -9,7 +9,7 @@ module.exports = async (req, res) => {
     const pick = c => ({ yt_id: c.yt_id, title: c.title, show: c.show, views: c.views || 0 });
     const seen = new Set(), clips = [];
     for (const c of [...(d.top || []), ...(d.recent || [])]) {
-      if (real(c) && !seen.has(c.yt_id) && clips.length < 8) { seen.add(c.yt_id); clips.push(pick(c)); }
+      if (real(c) && !seen.has(c.yt_id) && clips.length < 40) { seen.add(c.yt_id); clips.push(pick(c)); }
     }
     res.status(200).json({
       views: d.tiles?.views || 0,
