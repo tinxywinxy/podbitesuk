@@ -1,17 +1,277 @@
 <!DOCTYPE html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pod Bites: the best bits from the biggest podcasts</title><meta name="description" content="Pod Bites: the best bits from the biggest podcasts, in under a minute.">
-<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/style.css"></head><body>
-<header><a class="brand" href="/"><img src="/logo.png" alt="Pod Bites logo">Pod Bites</a>
-<nav><a href="/">Home</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/dashboard">Dashboard</a></nav></header>
-<main>
-<section class="hero"><img src="/logo.png" alt="Pod Bites">
-<h1>The best bits from the<br>biggest podcasts</h1>
-<p>Hot takes, funny moments, real stories and the best advice, cut down to under a minute. New clips every day.</p>
-<div class="links"><a class="btn" href="https://www.youtube.com/@podbitesuk">Watch on YouTube</a><a class="btn alt" href="https://www.tiktok.com/@podbitesuk">Follow on TikTok</a></div></section>
-<section class="grid">
-<div class="card"><h3>Short and sharp</h3><p>Every clip is under 60 seconds, with captions, made for watching on your phone.</p></div>
-<div class="card"><h3>Always credited</h3><p>Every clip names the show and episode it came from. Go and watch the full episodes!</p></div>
-<div class="card"><h3>Podcast owners</h3><p>Want your show clipped, or a clip taken down? Email <a href="mailto:tinxyproductionsltd@outlook.com">tinxyproductionsltd@outlook.com</a> and we'll sort it quickly.</p></div>
-</section></main><footer>&copy; 2026 Pod Bites, run by Tinxy Productions Ltd, United Kingdom
-<br><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="mailto:tinxyproductionsltd@outlook.com">Contact</a></footer></body></html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pod Bites: the best bits from the biggest podcasts</title>
+<meta name="description" content="Pod Bites: the best bits from the biggest UK podcasts, cut down to under a minute. New clips every two hours on YouTube Shorts and TikTok.">
+<meta name="theme-color" content="#0a0a0d">
+<meta property="og:title" content="Pod Bites">
+<meta property="og:description" content="The best bits from the biggest podcasts, in under a minute.">
+<meta property="og:image" content="https://podbitesuk.vercel.app/logo.png">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0d;--panel:#141419;--line:#24242c;--text:#f4f4f6;--muted:#9a9aa6;--accent:#ff6b2c;--accent2:#ffb02c;--ease:cubic-bezier(.2,.8,.2,1);--c1:#ffe500;--c2:#7cfc4e;--c3:#00d8ff;--c4:#ff4fa3;--c5:#ff8a00}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@keyframes float{50%{transform:translateY(-14px) rotate(var(--r,0deg))}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes glow{50%{opacity:.55;transform:scale(1.08)}}
+@keyframes word{0%,100%{color:#fff}}
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.solid{background:#0a0a0dd9;backdrop-filter:blur(14px);border-color:var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;height:70px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;letter-spacing:-.3px}
+.brand img{width:36px;height:36px;border-radius:50%}
+nav{display:flex;gap:26px;margin-left:auto;font-size:15px;color:var(--muted)}
+nav a{transition:color .2s}nav a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:13px 22px;font-weight:800;font-size:15px;transition:transform .2s var(--ease),box-shadow .2s,background .2s;cursor:pointer;border:0}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:19px;height:19px}
+.btn.yt{background:var(--accent);color:#170800;box-shadow:0 10px 30px #ff6b2c40}.btn.yt:hover{box-shadow:0 14px 36px #ff6b2c66}
+.btn.tt{background:#ffffff10;border:1px solid #ffffff22;color:var(--text)}.btn.tt:hover{background:#ffffff1c}
+.btn.sm{padding:9px 16px;font-size:14px}
+/* hero */
+.hero{position:relative;padding:150px 0 70px;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;animation:glow 9s ease-in-out infinite}
+.b1{width:560px;height:560px;background:#ff6b2c33;top:-160px;right:-120px}
+.b2{width:420px;height:420px;background:#ff2c8a1f;bottom:-160px;left:-140px;animation-delay:-4s}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative}
+.tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#ffffff08;border-radius:999px;padding:6px 14px 6px 8px;font-size:13px;color:var(--muted);margin-bottom:22px}
+.tag i{width:8px;height:8px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 4px #3ddc9730}
+h1{font-size:clamp(42px,6.4vw,78px);line-height:1;letter-spacing:-2.5px;margin:0 0 22px;font-weight:900}
+h1 .swap{display:inline-block;font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:1px;color:var(--c1);transition:color .4s;min-width:3ch}
+h1 .swap span{display:inline-block;animation:pop .5s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(30%) scale(.9)}to{opacity:1;transform:none}}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:540px;margin:0 0 30px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:34px;margin-top:42px;flex-wrap:wrap}
+.stats b{display:block;font-size:30px;font-weight:900;letter-spacing:-1px}
+.stats span{color:var(--muted);font-size:14px}
+/* phones */
+.phones{position:relative;height:560px}
+.phone{position:absolute;width:230px;aspect-ratio:9/19;border-radius:36px;background:#000;border:7px solid #1d1d24;box-shadow:0 30px 80px #000c,0 0 0 1px #ffffff12;overflow:hidden;animation:float 7s ease-in-out infinite}
+.phone:nth-child(1){left:2%;top:70px;--r:-7deg;transform:rotate(-7deg);z-index:1}
+.phone:nth-child(2){left:31%;top:0;z-index:3;width:250px;animation-delay:-2.3s}
+.phone:nth-child(3){right:0;top:90px;--r:7deg;transform:rotate(7deg);z-index:2;animation-delay:-4.6s}
+.screen{position:absolute;inset:0;background-size:cover;background-position:center}
+.screen::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#000b)}
+.p-hook{position:absolute;top:13%;left:50%;transform:translateX(-50%);background:#fff;color:#111;font:800 12px/1.2 Inter,sans-serif;padding:6px 10px;border-radius:7px;text-align:center;width:max-content;max-width:82%;z-index:2;text-transform:uppercase}
+.p-cap{position:absolute;left:8%;right:8%;bottom:24%;text-align:center;font:400 27px/1.05 Bangers,Impact,sans-serif;letter-spacing:1px;color:#fff;text-shadow:0 3px 0 #000,0 0 10px #000;z-index:2}
+.p-cap em{font-style:normal;color:var(--hl,#ffe500)}
+.p-ui{position:absolute;right:9px;bottom:16%;display:flex;flex-direction:column;gap:15px;z-index:2}
+.p-ui i{width:30px;height:30px;border-radius:50%;background:#ffffff26;backdrop-filter:blur(4px)}
+.p-show{position:absolute;left:12px;bottom:6%;right:50px;font-size:11.5px;font-weight:700;z-index:2;color:#fff}
+.p-show small{display:block;font-weight:400;opacity:.8}
+.g1{background:radial-gradient(circle at 30% 35%,#ff8a3d,#5a1a00 70%)}.g2{background:radial-gradient(circle at 60% 30%,#5b7cff,#0c1240 70%)}.g3{background:radial-gradient(circle at 40% 40%,#ff4fa3,#3d0a26 70%)}
+/* marquee */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0e0e12;overflow:hidden;padding:20px 0;margin-top:10px}
+.strip .row{display:flex;gap:46px;width:max-content;animation:marquee 40s linear infinite}
+.strip:hover .row{animation-play-state:paused}
+.strip span{font-family:Bangers,Impact,sans-serif;font-size:30px;letter-spacing:1.5px;color:#ffffff38;white-space:nowrap;transition:color .3s}
+.strip span:hover{color:var(--accent)}
+.strip span::after{content:"✦";margin-left:46px;color:var(--accent);font-family:Inter;font-size:16px;vertical-align:middle}
+/* sections */
+section.block{padding:110px 0 30px}
+.eyebrow{color:var(--accent);font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-1.5px;line-height:1.05;margin:0 0 14px;font-weight:900}
+.sub{color:var(--muted);font-size:18px;max-width:600px;margin:0 0 40px}
+.clips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.clip{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:9/16;background:var(--panel);border:1px solid var(--line);transition:transform .35s var(--ease),box-shadow .35s}
+.clip:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 24px 50px #000a}
+.clip img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.clip:hover img{transform:scale(1.06)}
+.clip .ov{position:absolute;inset:0;background:linear-gradient(#0000 45%,#000e);display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+.clip b{font-size:15px;line-height:1.25}.clip small{color:#ffffffb0;font-size:12.5px;margin-top:4px}
+.clip .pl{position:absolute;top:50%;left:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#ffffff26;backdrop-filter:blur(8px);display:grid;place-items:center;opacity:0;transform:scale(.7);transition:all .3s var(--ease)}
+.clip .pl::after{content:"";border-left:17px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.clip:hover .pl{opacity:1;transform:none}
+.views{position:absolute;top:12px;left:12px;background:#000a;backdrop-filter:blur(6px);border-radius:8px;padding:3px 9px;font-size:12px;font-weight:700}
+.clip.ph{background:linear-gradient(110deg,#141419 30%,#1d1d24 50%,#141419 70%) 0 0/200% 100%;animation:sh 1.4s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px;transition:transform .3s var(--ease),border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:#3a3a46}
+.card .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));margin-bottom:18px;color:#170800}
+.card .ic svg{width:24px;height:24px}
+.card h3{margin:0 0 8px;font-size:20px;letter-spacing:-.3px}.card p{margin:0;color:var(--muted)}
+.pods{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;background:linear-gradient(135deg,#ff6b2c1f,#ffb02c08 60%);border:1px solid #ff6b2c3d;border-radius:30px;padding:48px}
+.pods ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.pods li{display:flex;gap:12px;align-items:flex-start;color:#d8d8de}
+.pods li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;margin-top:2px;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23170800' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/13px no-repeat}
+.mail{display:inline-flex;margin-top:24px}
+.final{text-align:center;padding:120px 0 100px}
+.final h2{font-size:clamp(38px,6vw,72px)}
+.final .ctas{justify-content:center;margin-top:28px}
+footer{border-top:1px solid var(--line);padding:34px 0 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer nav{margin:0;gap:20px;font-size:14px}
+@media (max-width:900px){
+ nav.top{display:none}
+ .hero{padding:110px 0 40px}
+ .hero .wrap{grid-template-columns:1fr}
+ .phones{height:430px;margin-top:10px}
+ .phone{width:170px}.phone:nth-child(2){width:186px;left:50%;margin-left:-93px}.phone:nth-child(1){left:0}.phone:nth-child(3){right:0}
+ .p-cap{font-size:20px}
+ .clips{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .feat{grid-template-columns:1fr}
+ .pods{grid-template-columns:1fr;padding:30px}
+ section.block{padding:80px 0 20px}
+ .stats{gap:24px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="hdr"><div class="wrap">
+  <a class="brand" href="/"><img src="/logo.png" alt="Pod Bites logo">Pod Bites</a>
+  <nav class="top"><a href="#clips">Clips</a><a href="#why">Why Pod Bites</a><a href="#podcasters">For podcasters</a><a href="/dashboard">Dashboard</a></nav>
+  <a class="btn yt sm" href="https://www.youtube.com/@podbitesuk?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+</div></header>
+
+<section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap">
+    <div>
+      <div class="tag reveal"><i></i>New clip every 2 hours, day and night</div>
+      <h1 class="reveal">The <span class="swap" id="swap"><span>funniest</span></span><br>bits from the biggest podcasts</h1>
+      <p class="lead reveal">Hot takes, wild stories, proper belly laughs and the best advice from the UK's biggest shows, cut down to under a minute with captions you can't stop reading.</p>
+      <div class="ctas reveal">
+        <a class="btn yt" href="https://www.youtube.com/@podbitesuk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 00-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 001 7.2 31 31 0 00.5 12a31 31 0 00.5 4.8 3 3 0 002.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 002.1-2.1 31 31 0 00.5-4.8 31 31 0 00-.5-4.8zM9.7 15.1V8.9L15.5 12z"/></svg>Watch on YouTube</a>
+        <a class="btn tt" href="https://www.tiktok.com/@podbitesuk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 6.7a4.8 4.8 0 01-3.8-4.2V2h-3.4v13.7a2.9 2.9 0 11-2-2.7V9.5a6.3 6.3 0 105.4 6.2V8.8a8.1 8.1 0 004.7 1.5V6.9a4.8 4.8 0 01-.9-.2z"/></svg>Follow on TikTok</a>
+      </div>
+      <div class="stats reveal" id="stats">
+        <div><b data-n="views">—</b><span>views so far</span></div>
+        <div><b data-n="posted">—</b><span>clips posted</span></div>
+        <div><b data-n="shows">—</b><span>shows clipped</span></div>
+      </div>
+    </div>
+    <div class="phones reveal" aria-hidden="true">
+      <div class="phone"><div class="screen g1" id="s0"></div><div class="p-hook">He lost it all</div><div class="p-cap" data-cap="I SOLD EVERYTHING AND MOVED TO DUBAI"></div><div class="p-ui"><i></i><i></i><i></i></div><div class="p-show">@podbitesuk<small>Cars &amp; Money</small></div></div>
+      <div class="phone"><div class="screen g2" id="s1"></div><div class="p-hook">The roast that went too far</div><div class="p-cap" data-cap="NOBODY IN THAT ROOM SAW IT COMING"></div><div class="p-ui"><i></i><i></i><i></i></div><div class="p-show">@podbitesuk<small>Hop On With Ginge &amp; Lisa</small></div></div>
+      <div class="phone"><div class="screen g3" id="s2"></div><div class="p-hook">Stop overthinking</div><div class="p-cap" data-cap="DO THIS FOR THIRTY SECONDS EVERY MORNING"></div><div class="p-ui"><i></i><i></i><i></i></div><div class="p-show">@podbitesuk<small>Jay Shetty</small></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip"><div class="row" id="shows"></div></div>
+
+<section class="block" id="clips"><div class="wrap">
+  <div class="eyebrow reveal">Fresh off the feed</div>
+  <h2 class="reveal">Latest clips</h2>
+  <p class="sub reveal">A taste of what's going out right now. Tap one to watch it on YouTube.</p>
+  <div class="clips" id="clipGrid">
+    <div class="clip ph"></div><div class="clip ph"></div><div class="clip ph"></div><div class="clip ph"></div>
+  </div>
+</div></section>
+
+<section class="block" id="why"><div class="wrap">
+  <div class="eyebrow reveal">Why Pod Bites</div>
+  <h2 class="reveal">All killer, no filler</h2>
+  <p class="sub reveal">Three-hour episodes are great, but you don't always have three hours. We find the moments worth your minute.</p>
+  <div class="feat">
+    <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></div><h3>Under a minute</h3><p>Every clip gets straight to the good part, made for watching on your phone in vertical, full HD.</p></div>
+    <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg></div><h3>Captions that pop</h3><p>Word-by-word captions in bold colours, so you can follow along with the sound off.</p></div>
+    <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><h3>Always credited</h3><p>Every clip names the show and episode it came from. Loved a clip? Go and watch the full episode.</p></div>
+  </div>
+</div></section>
+
+<section class="block" id="podcasters"><div class="wrap">
+  <div class="pods reveal">
+    <div>
+      <div class="eyebrow">For podcasters</div>
+      <h2>Want your show on Pod Bites?</h2>
+      <p class="sub" style="margin-bottom:0">We help new listeners find your podcast through short, credited clips. Get in touch, whether you want more clips or fewer.</p>
+      <a class="btn yt mail" href="mailto:tinxyproductionsltd@outlook.com?subject=Pod%20Bites">Email tinxyproductionsltd@outlook.com</a>
+    </div>
+    <ul>
+      <li>Your show and episode named on every clip</li>
+      <li>Want your show clipped? Send us the channel</li>
+      <li>Want a clip removed? Tell us which one and it's taken down fast</li>
+      <li>Run by Tinxy Productions Ltd, United Kingdom</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2 class="reveal">Your next favourite<br>podcast moment is waiting</h2>
+  <div class="ctas reveal">
+    <a class="btn yt" href="https://www.youtube.com/@podbitesuk?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
+    <a class="btn tt" href="https://www.tiktok.com/@podbitesuk" target="_blank" rel="noopener">Follow on TikTok</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>&copy; 2026 Pod Bites, run by Tinxy Productions Ltd, United Kingdom</span>
+  <nav><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="mailto:tinxyproductionsltd@outlook.com">Contact</a><a href="/dashboard">Dashboard</a></nav>
+</div></footer>
+
+<script>
+const COLS = ['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)'];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = n => n >= 1e6 ? (n/1e6).toFixed(1).replace(/\.0$/,'')+'M' : n >= 1e3 ? (n/1e3).toFixed(n >= 1e4 ? 0 : 1).replace(/\.0$/,'')+'K' : String(n);
+
+// header goes solid on scroll
+const hdr = document.getElementById('hdr');
+addEventListener('scroll', () => hdr.classList.toggle('solid', scrollY > 20), { passive: true });
+
+// sections fade up as they come into view
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+const watch = root => root.querySelectorAll('.reveal:not(.in)').forEach((el, i) => { el.style.transitionDelay = (i % 6) * 70 + 'ms'; io.observe(el); });
+watch(document);
+
+// rotating word in the headline
+const words = ['funniest','wildest','realest','smartest','craziest','best'];
+let wi = 0; const sw = document.getElementById('swap');
+setInterval(() => { wi = (wi + 1) % words.length; sw.style.color = COLS[wi % COLS.length]; sw.innerHTML = `<span>${words[wi]}</span>`; }, 2200);
+
+// word-by-word captions on the phones, highlight colour changes like the real clips
+document.querySelectorAll('.p-cap').forEach((el, k) => {
+  const w = el.dataset.cap.split(' '); let i = 0;
+  const tick = () => { const chunk = w.slice(i - i % 3, i - i % 3 + 3);
+    el.style.setProperty('--hl', COLS[(i + k) % COLS.length]);
+    el.innerHTML = chunk.map((x, j) => j === i % 3 ? `<em>${x}</em>` : x).join(' ');
+    i = (i + 1) % w.length; };
+  tick(); setInterval(tick, 420 + k * 60);
+});
+
+// counting numbers
+function countTo(el, end){ const t0 = performance.now();
+  const step = now => { const k = Math.min(1, (now - t0) / 1400); el.textContent = num(Math.round(end * (1 - Math.pow(1 - k, 3))));
+    if (k < 1) requestAnimationFrame(step); else el.textContent = num(end) + (el.dataset.n === 'views' ? '+' : ''); };
+  requestAnimationFrame(step); }
+
+// live numbers, shows and latest clips from the Pod Bites server
+const FALLBACK = ['The Diary Of A CEO','ShxtsnGigs','Hop On With Ginge & Lisa','Not My Bagg','Modern Wisdom','Flagrant','Jay Shetty','Cars & Money','Liam Tuffs'];
+fetch('/api/public').then(r => r.json()).catch(() => ({})).then(d => {
+  const shows = d.shows && d.shows.length ? d.shows : FALLBACK;
+  const row = document.getElementById('shows'); const items = shows.map(s => `<span>${esc(s)}</span>`).join('');
+  row.innerHTML = items + items;
+  const st = document.getElementById('stats');
+  if (d.posted) {
+    const obs = new IntersectionObserver(es => { if (es[0].isIntersecting) { obs.disconnect();
+      countTo(st.querySelector('[data-n=views]'), d.views || 0); countTo(st.querySelector('[data-n=posted]'), d.posted); countTo(st.querySelector('[data-n=shows]'), shows.length); } });
+    obs.observe(st);
+  } else st.style.display = 'none';
+  const clips = d.clips || [], grid = document.getElementById('clipGrid');
+  // real thumbnails on the phones
+  clips.slice(0, 3).forEach((c, i) => { const s = document.getElementById('s' + i); const im = new Image();
+    im.onload = () => { s.style.backgroundImage = `url(${im.src})`; s.className = 'screen'; }; im.src = `https://i.ytimg.com/vi/${encodeURIComponent(c.yt_id)}/oar2.jpg`; });
+  if (!clips.length) { document.getElementById('clips').style.display = 'none'; return; }
+  grid.innerHTML = clips.map(c => `<a class="clip reveal" href="https://www.youtube.com/shorts/${encodeURIComponent(c.yt_id)}" target="_blank" rel="noopener">
+    <img loading="lazy" alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(c.yt_id)}/oar2.jpg" onerror="this.src='https://i.ytimg.com/vi/${encodeURIComponent(c.yt_id)}/hqdefault.jpg'">
+    ${c.views ? `<span class="views">${num(c.views)} views</span>` : ''}<span class="pl"></span>
+    <div class="ov"><b>${esc(c.title)}</b><small>${esc(c.show)}</small></div></a>`).join('');
+  watch(grid);
+});
+</script>
+</body>
+</html>

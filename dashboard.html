@@ -117,8 +117,6 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:12px;p
 .drawer{position:fixed;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--panel);border-left:1px solid var(--line);z-index:21;padding:22px;overflow:auto;animation:slide .35s var(--ease)}
 @keyframes slide{from{transform:translateX(100%)}to{transform:none}}
 .drawer .x{position:absolute;right:16px;top:16px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;width:34px;height:34px;cursor:pointer}
-.drawer .pic{width:180px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--panel2);margin-bottom:14px}
-.drawer .pic img{width:100%;height:100%;object-fit:cover}
 .drawer h3{margin:0 0 6px;font-size:19px}
 .drawer .hook{display:inline-block;background:#fff;color:#111;font-weight:800;border-radius:8px;padding:4px 10px;font-size:13px;margin:6px 0 12px}
 .drawer pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:13px;line-height:1.5;color:#cfcfd8}
@@ -126,6 +124,16 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:12px;p
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--text);color:#111;font-weight:600;border-radius:14px;padding:12px 18px;z-index:40;animation:up .35s var(--ease);box-shadow:0 10px 30px #0008;max-width:90vw}
 .toast.err{background:var(--bad);color:#fff}
 .mobnav{display:none}
+.play{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#000a;backdrop-filter:blur(6px);display:grid;place-items:center;opacity:0;transform:scale(.8);transition:all .25s var(--ease)}
+.play::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.clip:hover .play{opacity:1;transform:none}
+.drawer video,.drawer iframe{width:100%;max-width:300px;aspect-ratio:9/16;border-radius:16px;background:#000;display:block;margin:0 auto 16px;border:0;animation:up .5s var(--ease)}
+.nofile{max-width:300px;aspect-ratio:9/16;margin:0 auto 16px;border-radius:16px;background:var(--panel2);display:grid;place-items:center;color:var(--muted);text-align:center;padding:20px}
+.form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px}
+.form input{padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);outline:none;min-width:0}
+.form input:focus{border-color:var(--accent)}
+.who{font-size:12px;color:var(--muted)}.who b{color:var(--text)}
+@media (max-width:860px){.form{grid-template-columns:1fr}}
 @media (max-width:860px){
  .shell{grid-template-columns:1fr}.side{display:none}
  main{padding:18px 14px 110px}
@@ -161,6 +169,7 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:12px;p
     <div id="tabs"></div>
     <div class="foot">
       <span class="live"><span class="dot" id="dot"></span><span id="updated">Connecting…</span></span>
+      <span class="who" id="who"></span>
       <button class="btn ghost" id="logout">Sign out</button>
     </div>
   </aside>
@@ -183,9 +192,11 @@ const ico = {
   posted:'<path d="M5 12l5 5L20 7"/>',
   episodes:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
   shows:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
-  activity:'<path d="M3 12h4l3-8 4 16 3-8h4"/>'};
+  activity:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+  admins:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0114 0M17 11l2 2 4-4"/>'};
 const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ico[k]}</svg>`;
-const TABS = [['overview','Overview'],['queue','Queue'],['posted','Posted'],['episodes','Episodes'],['shows','Shows'],['activity','Activity']];
+const ALLTABS = [['overview','Overview'],['queue','Queue'],['posted','Posted'],['episodes','Episodes'],['shows','Shows'],['activity','Activity'],['admins','Admins']];
+let TABS = ALLTABS.slice(0, 6);
 let D = null, tab = location.hash.slice(1) || 'overview', timer, f = {q:'', show:'', sort:'score', st:'all', skipped:false, plat:'all'};
 
 function show(which){ $('login').classList.toggle('hide', which!=='login'); $('app').classList.toggle('hide', which!=='app'); }
@@ -206,6 +217,9 @@ function stop(){ clearInterval(timer); }
 
 function counts(){ return { queue: D.queue.filter(c=>c.status==='ready').length, posted: D.recent.length, episodes: D.episodes.filter(e=>e.status!=='done').length }; }
 function renderNav(){
+  TABS = D.me && D.me.role === 'owner' ? ALLTABS : ALLTABS.slice(0, 6);
+  if (!TABS.some(x => x[0] === tab)) tab = 'overview';
+  $('who').innerHTML = D.me ? `Signed in as <b>${esc(D.me.user)}</b> · ${D.me.role}` : '';
   const c = counts();
   $('tabs').innerHTML = TABS.map(([k,l]) => `<button class="tab ${k===tab?'on':''}" data-t="${k}">${svg(k)}${l}${c[k]?`<span class="n">${c[k]}</span>`:''}</button>`).join('');
   $('mobnav').innerHTML = TABS.map(([k,l]) => `<button class="${k===tab?'on':''}" data-t="${k}">${svg(k)}${l}</button>`).join('');
@@ -225,7 +239,7 @@ function stagger(root){ root.querySelectorAll('.st-in').forEach((el, i) => { el.
 function bars(root){ requestAnimationFrame(() => requestAnimationFrame(() => root.querySelectorAll('[data-w]').forEach(el => el.style.width = el.dataset.w + '%'))); }
 
 function render(anim){
-  const v = $('view'), fn = { overview, queue, posted, episodes, shows, activity }[tab] || overview;
+  const v = $('view'); const fn = { overview, queue, posted, episodes, shows, activity, admins }[tab] || overview;
   v.innerHTML = `<div class="${anim?'view':''}">${fn()}</div>`;
   wire(v); if (anim) { countUp(v); stagger(v); } else { v.querySelectorAll('[data-count]').forEach(el => el.textContent = el.dataset.fmt==='k' ? num(+el.dataset.count) : (+el.dataset.count).toLocaleString()); }
   bars(v);
@@ -269,7 +283,7 @@ function overview(){
   <div class="grid2"><div class="card st-in"><h2>Latest posts <small><a href="#posted" onclick="go('posted');return false" style="color:var(--accent)">See all</a></small></h2>${D.recent.slice(0,5).map(postRow).join('') || '<div class="empty">Nothing yet</div>'}</div>
     <div class="card st-in"><h2>Up next <small><a href="#queue" onclick="go('queue');return false" style="color:var(--accent)">Queue</a></small></h2>${D.queue.filter(c=>c.status==='ready').slice(0,5).map(c => `<div class="row" data-clip="${c.id}" style="cursor:pointer"><div class="grow"><b>${esc(c.title)}</b><small>${esc(c.show)} · score ${c.score ?? '–'}</small></div>${c.id==D.pinned?'<span class="st processing">Pinned</span>':''}</div>`).join('') || '<div class="empty">Queue empty</div>'}</div></div>`;
 }
-const postRow = c => `<a class="row" ${c.yt_id && !String(c.yt_id).startsWith('x') ? `href="https://youtube.com/shorts/${esc(c.yt_id)}" target="_blank"` : ''}><div class="grow"><b>${esc(c.title)}</b><small>${esc(c.show)} · ${ago(c.posted)}</small> ${c.yt_id?'<span class="pill yt">YT</span>':''} ${c.tt?'<span class="pill tt">TT</span>':''}</div><b>${c.views==null?'–':num(c.views)}</b></a>`;
+const postRow = c => `<a class="row" data-post="${c.id}" style="cursor:pointer"><div class="grow"><b>${esc(c.title)}</b><small>${esc(c.show)} · ${ago(c.posted)}</small> ${c.yt_id?'<span class="pill yt">YT</span>':''} ${c.tt?'<span class="pill tt">TT</span>':''}</div><b>${c.views==null?'–':num(c.views)}</b></a>`;
 
 function showChips(list){
   const shows = [...new Set(list.map(c => c.show).filter(Boolean))].sort();
@@ -286,7 +300,7 @@ function queue(){
     <select id="sort"><option value="score" ${f.sort==='score'?'selected':''}>Best score</option><option value="new" ${f.sort==='new'?'selected':''}>Newest</option><option value="show" ${f.sort==='show'?'selected':''}>Show A–Z</option></select>
     <button class="chip ${f.skipped?'on':''}" id="sk">Show skipped</button></div>
   ${showChips(D.queue)}<div style="height:14px"></div>
-  ${list.length ? `<div class="cards">${list.map(c => `<div class="clip st-in ${c.status}" data-clip="${c.id}"><div class="img">${img(c)}<span class="badge">${c.score ?? '–'}/10</span>${c.id==D.pinned?'<span class="badge r pin">NEXT</span>':c.status==='skipped'?'<span class="badge r">Skipped</span>':''}</div><div class="meta"><b>${esc(c.title)}</b><small>${esc(c.show)} · ${Math.round(c.secs||0)}s</small></div></div>`).join('')}</div>` : '<div class="card empty">No clips match.</div>'}`;
+  ${list.length ? `<div class="cards">${list.map(c => `<div class="clip st-in ${c.status}" data-clip="${c.id}"><div class="img">${img(c)}<span class="play"></span><span class="badge">${c.score ?? '–'}/10</span>${c.id==D.pinned?'<span class="badge r pin">NEXT</span>':c.status==='skipped'?'<span class="badge r">Skipped</span>':''}</div><div class="meta"><b>${esc(c.title)}</b><small>${esc(c.show)} · ${Math.round(c.secs||0)}s</small></div></div>`).join('')}</div>` : '<div class="card empty">No clips match.</div>'}`;
 }
 function posted(){
   let list = D.recent.filter(c => match(c) && (f.plat === 'all' || (f.plat === 'tt' ? c.tt : !!c.yt_id)));
@@ -296,7 +310,7 @@ function posted(){
     <select id="sort2"><option value="time">Newest</option><option value="views" ${f.sort==='views'?'selected':''}>Most views</option></select>
     <div class="chips">${[['all','All'],['yt','YouTube'],['tt','TikTok']].map(([k,l]) => `<button class="chip ${f.plat===k?'on':''}" data-plat="${k}">${l}</button>`).join('')}</div></div>
   ${showChips(D.recent)}<div style="height:14px"></div>
-  ${list.length ? `<div class="cards">${list.map(c => `<a class="clip st-in" ${c.yt_id && !String(c.yt_id).startsWith('x') ? `href="https://youtube.com/shorts/${esc(c.yt_id)}" target="_blank"` : ''}><div class="img">${img(c)}<span class="badge">${c.views==null?'–':num(c.views)} views</span><span class="badge r">${c.yt_id?'YT':''}${c.yt_id&&c.tt?' · ':''}${c.tt?'TT':''}</span></div><div class="meta"><b>${esc(c.title)}</b><small>${esc(c.show)} · ${ago(c.posted)}</small></div></a>`).join('')}</div>` : '<div class="card empty">No posts match.</div>'}`;
+  ${list.length ? `<div class="cards">${list.map(c => `<div class="clip st-in" data-post="${c.id}"><div class="img">${img(c)}<span class="play"></span><span class="badge">${c.views==null?'–':num(c.views)} views</span><span class="badge r">${c.yt_id?'YT':''}${c.yt_id&&c.tt?' · ':''}${c.tt?'TT':''}</span></div><div class="meta"><b>${esc(c.title)}</b><small>${esc(c.show)} · ${ago(c.posted)}</small></div></div>`).join('')}</div>` : '<div class="card empty">No posts match.</div>'}`;
 }
 function episodes(){
   const sts = ['all','new','processing','done','failed'];
@@ -320,7 +334,22 @@ function activity(){
   <div class="card st-in" style="margin-top:14px"><h2>Settings</h2><div class="kv">${Object.entries(s).map(([k,v]) => `<span>${esc(k)}</span><b style="font-weight:500;word-break:break-all">${esc(v||'default')}</b>`).join('')}</div></div>`;
 }
 
+function admins(){
+  const list = D.admins || [];
+  return `<div class="head"><div><h1>Admins</h1><p>People you let into the portal. They can use everything except this page.</p></div></div>
+  <div class="card st-in"><h2>Add an admin <small>or type an existing name to change their password</small></h2>
+    <form class="form" id="addAdmin" autocomplete="off"><input id="na" placeholder="Username" autocomplete="off" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_.\-]+">
+      <input id="np" type="password" placeholder="Password (8+ characters)" autocomplete="new-password" required minlength="8"><button class="btn" type="submit">Add admin</button></form></div>
+  <div class="card st-in" style="margin-top:14px"><h2>Current admins <small>${list.length}</small></h2>
+    <div class="row"><div class="grow"><b>${esc(D.me.user)}</b><small>Owner · login set in Vercel</small></div><span class="st done">Owner</span></div>
+    ${list.map(a => `<div class="row st-in"><div class="grow"><b>${esc(a.user)}</b><small>Added ${ago(a.added)}${a.by ? ' by ' + esc(a.by) : ''}</small></div><button class="btn danger" style="padding:7px 12px" data-rm="${esc(a.user)}">Remove</button></div>`).join('') || '<div class="empty">No admins yet. Add one above.</div>'}</div>`;
+}
+
 function wire(v){
+  const fa = v.querySelector('#addAdmin'); if (fa) fa.onsubmit = async e => { e.preventDefault(); const b = fa.querySelector('button'); b.disabled = true;
+    await act('admin_add', null, { user: $('na').value.trim(), pass: $('np').value }); };
+  v.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { if (confirm(`Remove ${b.dataset.rm}? They'll be logged out straight away.`)) act('admin_remove', null, { user: b.dataset.rm }); });
+  v.querySelectorAll('[data-post]').forEach(b => b.onclick = () => drawer(+b.dataset.post, true));
   const q = v.querySelector('#q'); if (q) q.oninput = e => { f.q = e.target.value; const pos = e.target.selectionStart; render(false); const n = $('q'); n.focus(); n.setSelectionRange(pos, pos); };
   const so = v.querySelector('#sort'); if (so) so.onchange = e => { f.sort = e.target.value; render(true); };
   const so2 = v.querySelector('#sort2'); if (so2) so2.onchange = e => { f.sort = e.target.value; render(true); };
@@ -333,33 +362,40 @@ function wire(v){
   v.querySelectorAll('[data-retry]').forEach(b => b.onclick = () => act('retry', b.dataset.retry));
 }
 
-function drawer(id){
-  const c = D.queue.find(x => x.id === id); if (!c) return;
-  const pinned = c.id == D.pinned;
+function drawer(id, isPost){
+  const c = (isPost ? D.recent : D.queue).find(x => x.id === id); if (!c) return;
+  const pinned = c.id == D.pinned, yt = c.yt_id && !String(c.yt_id).startsWith('x') ? c.yt_id : '';
+  const acts = isPost
+    ? `${yt ? `<a class="btn" style="text-align:center" href="https://youtube.com/shorts/${esc(yt)}" target="_blank">Open on YouTube</a>` : ''}
+       ${c.tt ? `<a class="btn ghost" style="text-align:center" href="https://www.tiktok.com/@podbitesuk" target="_blank">Open TikTok</a>` : ''}`
+    : c.status === 'skipped' ? `<button class="btn" data-a="unskip">Put back in queue</button>` :
+      `<button class="btn" data-a="${pinned?'unpin':'pin'}">${pinned?'Unpin':'Post next'}</button><button class="btn ghost" data-a="postnow">Post now</button>
+       <button class="btn danger" data-a="skip">Skip clip</button>`;
   $('overlay').innerHTML = `<div class="scrim" id="scrim"></div><div class="drawer">
     <button class="x" id="dx">✕</button>
-    <div class="pic">${img(c)}</div>
-    <h3>${esc(c.title)}</h3><small style="color:var(--muted)">${esc(c.show)} · ${Math.round(c.secs||0)}s · score ${c.score ?? '–'}/10 · made ${ago(c.created)}</small><br>
+    <video id="vid" controls playsinline autoplay preload="metadata" poster="/api/thumb?id=${c.id}" src="/api/video?id=${c.id}"></video>
+    <h3>${esc(c.title)}</h3><small style="color:var(--muted)">${esc(c.show)} · ${isPost ? `posted ${ago(c.posted)} · ${c.views==null?'–':num(c.views)} views` : `${Math.round(c.secs||0)}s · score ${c.score ?? '–'}/10 · made ${ago(c.created)}`}</small><br>
     ${c.hook ? `<span class="hook">${esc(c.hook)}</span>` : ''}
-    <div style="color:var(--muted);font-size:13px;margin:6px 0">From: ${esc(c.episode)}</div>
-    <pre>${esc(c.caption)}</pre>
-    <div class="acts">
-      ${c.status === 'skipped' ? `<button class="btn" data-a="unskip">Put back in queue</button>` :
-        `<button class="btn" data-a="${pinned?'unpin':'pin'}">${pinned?'Unpin':'Post next'}</button><button class="btn ghost" data-a="postnow">Post now</button>
-         <button class="btn danger" data-a="skip">Skip clip</button>`}
-      <button class="btn ghost" id="copy">Copy caption</button>
-    </div></div>`;
-  const close = () => $('overlay').innerHTML = '';
+    ${c.episode ? `<div style="color:var(--muted);font-size:13px;margin:6px 0">From: ${esc(c.episode)}</div>` : ''}
+    ${c.caption ? `<pre>${esc(c.caption)}</pre>` : ''}
+    <div class="acts">${acts}${c.caption ? '<button class="btn ghost" id="copy">Copy caption</button>' : ''}</div></div>`;
+  const v = $('vid');
+  v.onerror = () => { const d = document.createElement('div');
+    if (yt) d.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(yt)}?autoplay=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    else { d.className = 'nofile'; d.textContent = 'This clip has been cleared off the server.'; }
+    v.replaceWith(d); };
+  const close = () => { const x = $('vid'); if (x) x.pause(); $('overlay').innerHTML = ''; document.onkeydown = null; };
   $('scrim').onclick = close; $('dx').onclick = close;
-  $('copy').onclick = () => navigator.clipboard.writeText(c.caption).then(() => toast('Caption copied'));
+  document.onkeydown = e => { if (e.key === 'Escape') close(); };
+  if ($('copy')) $('copy').onclick = () => navigator.clipboard.writeText(c.caption).then(() => toast('Caption copied'));
   $('overlay').querySelectorAll('[data-a]').forEach(b => b.onclick = async () => {
     if (b.dataset.a === 'postnow' && !confirm('Post this clip to YouTube and TikTok right now?')) return;
     b.disabled = true; await act(b.dataset.a, c.id); close();
   });
 }
-async function act(action, id){
+async function act(action, id, extra){
   try {
-    const r = await api('/api/action', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ action, id }) });
+    const r = await api('/api/action', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ action, id, ...(extra || {}) }) });
     const j = await r.json(); toast(j.message || j.error, !j.ok);
   } catch (e) { if (e !== 0) toast('Something went wrong', true); }
   await load(); render(true);
