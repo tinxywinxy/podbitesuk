@@ -350,7 +350,7 @@ function learning(){
     I.need ? `Learning from ${I.n} clip${I.n === 1 ? '' : 's'} so far. Patterns get more reliable after ${I.need} more.` :
     `Learning from ${I.n} clips · ${num(I.views)} views · ${I.like_rate}% like rate`;
   return `<div class="head"><div><h1>Learning</h1><p>What's working, from your own results. Views are adjusted for how long each clip has been up, and the AI uses this every time it picks new clips.</p></div></div>
-  <div class="now st-in" style="background:linear-gradient(90deg,#3ddc971a,#3ddc9705);border-color:#3ddc9744"><span class="dot"></span><div class="t"><b>${status}</b><small>${I.updated ? 'Views last checked ' + ago(+I.updated) : 'Views are checked every hour'}</small></div></div>
+  <div class="now st-in" style="background:linear-gradient(90deg,#3ddc971a,#3ddc9705);border-color:#3ddc9744"><span class="dot"></span><div class="t"><b>${status}</b><small>${I.updated ? 'Views last checked ' + ago(+I.updated) : 'Views are checked every hour'}${I.platforms ? ` · YouTube ${num(I.platforms.YouTube)} · TikTok ${num(I.platforms.TikTok)}${I.platforms.tt_followers != null ? ` · ${num(+I.platforms.tt_followers)} TikTok followers` : ''}` : ''}</small></div></div>
   <div class="card st-in" style="margin-bottom:16px"><h2>What it's learned</h2>${(I.lessons || []).length ? I.lessons.map(l => `<div class="row"><span style="font-size:18px">💡</span><div class="grow"><b style="white-space:normal">${esc(l)}</b></div></div>`).join('') : '<div class="empty" style="padding:16px">No strong patterns yet. Each one needs at least 3 clips to compare, so check back as more clips go out.</div>'}</div>
   <div class="grid2" style="margin-top:0">${bars('Shows', I.shows)}${bars('Clip length', I.lengths)}</div>
   <div class="grid2">${bars('Hook style', I.hooks)}${bars('AI picks', I.ai, 'does the AI score predict views?')}</div>
@@ -398,7 +398,7 @@ function drawer(id, isPost){
   $('overlay').innerHTML = `<div class="scrim" id="scrim"></div><div class="drawer">
     <button class="x" id="dx">✕</button>
     <video id="vid" controls playsinline autoplay preload="metadata" poster="/api/thumb?id=${c.id}" src="/api/video?id=${c.id}"></video>
-    <h3>${esc(c.title)}</h3><small style="color:var(--muted)">${esc(c.show)} · ${isPost ? `posted ${ago(c.posted)} · ${c.views==null?'–':num(c.views)} views` : `${Math.round(c.secs||0)}s · score ${c.score ?? '–'}/10 · made ${ago(c.created)}`}</small><br>
+    <h3>${esc(c.title)}</h3><small style="color:var(--muted)">${esc(c.show)} · ${isPost ? `posted ${ago(c.posted)} · ${c.views==null?'–':num(c.views)} views${c.tt_views!=null?` (YT ${num(c.yt_views||0)} · TT ${num(c.tt_views)})`:''}` : `${Math.round(c.secs||0)}s · score ${c.score ?? '–'}/10 · made ${ago(c.created)}`}</small><br>
     ${c.hook ? `<span class="hook">${esc(c.hook)}</span>` : ''}
     ${c.episode ? `<div style="color:var(--muted);font-size:13px;margin:6px 0">From: ${esc(c.episode)}</div>` : ''}
     ${c.caption ? `<pre>${esc(c.caption)}</pre>` : ''}
